@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
-import { Download, Settings2, QrCode, Check, Copy } from 'lucide-react';
+import { Download, Settings2, QrCode, Check, Copy, Share2 } from 'lucide-react';
 
 const categories: QRCategory[] = ['basic', 'contact', 'social', 'payment', 'apps'];
 
@@ -104,6 +104,38 @@ export function QRGenerator() {
       await navigator.clipboard.writeText(qrDataUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const shareQR = async () => {
+    if (!qrDataUrl) return;
+
+    try {
+      const response = await fetch(qrDataUrl);
+      const blob = await response.blob();
+      const file = new File([blob], `qrcode-${selectedType}.png`, { type: 'image/png' });
+
+      if (navigator.share && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: t.qrTypes[selectedType as keyof typeof t.qrTypes],
+          text: t.appName,
+          files: [file],
+        });
+      } else if (navigator.share) {
+        // Fallback for browsers that support share but not file sharing
+        await navigator.share({
+          title: t.qrTypes[selectedType as keyof typeof t.qrTypes],
+          text: t.appName,
+        });
+      } else {
+        // Fallback: copy to clipboard
+        await copyToClipboard();
+      }
+    } catch (error) {
+      // User cancelled or share failed - silently ignore
+      if ((error as Error).name !== 'AbortError') {
+        console.error('Share failed:', error);
+      }
     }
   };
 
@@ -395,6 +427,15 @@ export function QRGenerator() {
                 >
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   {copied ? t.copied : t.copy}
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={shareQR}
+                  disabled={!qrDataUrl}
+                  className={cn('gap-2', language === 'ar' && 'font-arabic')}
+                >
+                  <Share2 className="w-4 h-4" />
+                  {t.share}
                 </Button>
               </div>
             </div>
