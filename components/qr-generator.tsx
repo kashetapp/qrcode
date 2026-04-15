@@ -190,12 +190,12 @@ export function QRGenerator() {
       {/* Left Column - Form */}
       <div className="space-y-6">
         {/* Type Selection */}
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="border-border/50 bg-card">
           <CardContent className="p-4 sm:p-6">
             <h2 className={cn('text-lg font-semibold mb-4', language === 'ar' && 'font-arabic')}>
               {t.selectType}
             </h2>
-            <Tabs defaultValue="basic" className="w-full">
+            <Tabs defaultValue="basic" className="w-full relative z-0">
               <TabsList className="w-full flex-wrap h-auto gap-1 bg-muted/50 p-1">
                 {categories.map((cat) => (
                   <TabsTrigger
@@ -211,19 +211,20 @@ export function QRGenerator() {
                 ))}
               </TabsList>
               {categories.map((cat) => (
-                <TabsContent key={cat} value={cat} className="mt-4">
+                <TabsContent key={cat} value={cat} className="mt-4 relative">
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                     {filteredTypes(cat).map((qrType) => {
                       const Icon = qrType.icon;
                       return (
                         <button
+                          type="button"
                           key={qrType.id}
                           onClick={() => {
                             setSelectedType(qrType.id);
                             setFormData({});
                           }}
                           className={cn(
-                            'flex flex-col items-center gap-2 p-3 rounded-lg border-2 transition-all',
+                            'relative z-10 flex flex-col items-center gap-2 p-3 rounded-lg border-2 transition-all cursor-pointer',
                             selectedType === qrType.id
                               ? 'border-primary bg-primary/10 text-primary'
                               : 'border-border/50 hover:border-primary/50 hover:bg-muted/50'
@@ -244,7 +245,7 @@ export function QRGenerator() {
         </Card>
 
         {/* Form Fields */}
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
+        <Card className="border-border/50 bg-card">
           <CardContent className="p-4 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -344,7 +345,7 @@ export function QRGenerator() {
 
       {/* Right Column - Preview */}
       <div className="lg:sticky lg:top-24 h-fit">
-        <Card className="border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
+        <Card className="border-border/50 bg-card overflow-hidden">
           <CardContent className="p-4 sm:p-6">
             <h2 className={cn('text-lg font-semibold mb-4', language === 'ar' && 'font-arabic')}>
               {t.preview}
