@@ -10,7 +10,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
@@ -211,35 +211,33 @@ export function QRGenerator() {
                 ))}
               </TabsList>
               {categories.map((cat) => (
-                <div
-                  key={cat}
-                  className={cn('mt-4 grid grid-cols-3 sm:grid-cols-4 gap-2', cat !== 'basic' && 'hidden data-[state=active]:grid')}
-                  data-state={cat === 'basic' ? 'active' : undefined}
-                >
-                  {filteredTypes(cat).map((qrType) => {
-                    const Icon = qrType.icon;
-                    return (
-                      <button
-                        key={qrType.id}
-                        onClick={() => {
-                          setSelectedType(qrType.id);
-                          setFormData({});
-                        }}
-                        className={cn(
-                          'flex flex-col items-center gap-2 p-3 rounded-lg border-2 transition-all',
-                          selectedType === qrType.id
-                            ? 'border-primary bg-primary/10 text-primary'
-                            : 'border-border/50 hover:border-primary/50 hover:bg-muted/50'
-                        )}
-                      >
-                        <Icon className="w-5 h-5" />
-                        <span className={cn('text-xs text-center', language === 'ar' && 'font-arabic')}>
-                          {t.qrTypes[qrType.id as keyof typeof t.qrTypes]}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <TabsContent key={cat} value={cat} className="mt-4">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                    {filteredTypes(cat).map((qrType) => {
+                      const Icon = qrType.icon;
+                      return (
+                        <button
+                          key={qrType.id}
+                          onClick={() => {
+                            setSelectedType(qrType.id);
+                            setFormData({});
+                          }}
+                          className={cn(
+                            'flex flex-col items-center gap-2 p-3 rounded-lg border-2 transition-all',
+                            selectedType === qrType.id
+                              ? 'border-primary bg-primary/10 text-primary'
+                              : 'border-border/50 hover:border-primary/50 hover:bg-muted/50'
+                          )}
+                        >
+                          <Icon className="w-5 h-5" />
+                          <span className={cn('text-xs text-center', language === 'ar' && 'font-arabic')}>
+                            {t.qrTypes[qrType.id as keyof typeof t.qrTypes]}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </TabsContent>
               ))}
             </Tabs>
           </CardContent>

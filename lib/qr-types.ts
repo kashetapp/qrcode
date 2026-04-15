@@ -19,6 +19,7 @@ import {
   Play,
   Send,
   Camera,
+  Image,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -35,6 +36,7 @@ export const qrTypes: QRType[] = [
   // Basic
   { id: 'url', icon: Globe, category: 'basic', fields: ['url'] },
   { id: 'text', icon: Type, category: 'basic', fields: ['text'] },
+  { id: 'image', icon: Image, category: 'basic', fields: ['imageUrl'] },
   
   // Contact
   { id: 'email', icon: Mail, category: 'contact', fields: ['email', 'subject', 'body'] },
@@ -73,6 +75,9 @@ export function generateQRData(type: string, data: Record<string, string>): stri
     
     case 'text':
       return data.text || '';
+    
+    case 'image':
+      return data.imageUrl || '';
     
     case 'email':
       const emailParams = new URLSearchParams();

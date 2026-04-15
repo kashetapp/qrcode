@@ -22,6 +22,7 @@ export const translations = {
     qrTypes: {
       url: 'رابط موقع',
       text: 'نص',
+      image: 'صورة',
       email: 'بريد إلكتروني',
       phone: 'رقم هاتف',
       sms: 'رسالة نصية',
@@ -47,6 +48,7 @@ export const translations = {
     fields: {
       url: 'رابط الموقع',
       text: 'النص',
+      imageUrl: 'رابط الصورة',
       email: 'البريد الإلكتروني',
       subject: 'الموضوع',
       body: 'المحتوى',
@@ -81,6 +83,7 @@ export const translations = {
     placeholders: {
       url: 'https://example.com',
       text: 'أدخل النص هنا...',
+      imageUrl: 'https://example.com/image.png',
       email: 'example@domain.com',
       subject: 'موضوع الرسالة',
       body: 'محتوى الرسالة',
@@ -151,6 +154,7 @@ export const translations = {
     qrTypes: {
       url: 'Website URL',
       text: 'Text',
+      image: 'Image',
       email: 'Email',
       phone: 'Phone Number',
       sms: 'SMS Message',
@@ -176,6 +180,7 @@ export const translations = {
     fields: {
       url: 'Website URL',
       text: 'Text',
+      imageUrl: 'Image URL',
       email: 'Email Address',
       subject: 'Subject',
       body: 'Body',
@@ -210,6 +215,7 @@ export const translations = {
     placeholders: {
       url: 'https://example.com',
       text: 'Enter your text here...',
+      imageUrl: 'https://example.com/image.png',
       email: 'example@domain.com',
       subject: 'Email subject',
       body: 'Email body content',
